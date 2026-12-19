@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Order>
+@{
+    ViewData["Title"] = "Porudžbine";
+}
+
+<h1 class="h2 mb-3">Porudžbine</h1>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Broj</th>
+                <th>Kupac</th>
+                <th>Datum</th>
+                <th>Uplata (Stripe)</th>
+                <th>Isporuka</th>
+                <th>Ukupno</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td class="fw-bold">#@order.Id</td>
+                    <td>
+                        <div>@order.FullName</div>
+                        <small class="text-muted text-break">ID: @order.UserId</small>
+                    </td>
+                    <td>@order.CreatedAtUtc.ToLocalTime().ToString("dd.MM.yyyy. HH:mm")</td>
+                    <td>
+                        @if (order.Status == "Paid")
+                        {
+                            <span class="badge bg-success">Plaćeno</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">@order.Status</span>
+                        }
+                    </td>
+                    <td><span class="badge bg-secondary">@order.FulfillmentStatus</span></td>
+                    <td class="fw-bold">@order.Total.ToString("N2") RSD</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@order.Id" class="btn btn-sm btn-outline-primary">Otvori</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

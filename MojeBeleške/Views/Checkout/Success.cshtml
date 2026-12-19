@@ -1,0 +1,36 @@
+﻿@model MojeBeleške.Models.Order
+@{
+    ViewData["Title"] = "Plaćanje uspešno";
+}
+
+<div class="container py-5" style="max-width: 650px;">
+    <div class="card border-0 shadow-sm p-4 text-center" style="border-radius: 14px; background-color: #fffaf5;">
+        <div class="mb-3" style="font-size: 3rem;">🎉</div>
+        <h1 class="h3 fw-bold mb-2" style="color: #2e6930;">Plaćanje je uspešno potvrđeno!</h1>
+        <p class="text-muted mb-4">Hvala na kupovini. Vaša porudžbina <strong>#@Model.Id</strong> je evidentirana i plaćena.</p>
+
+        <div class="card border mb-4 text-start p-3" style="background-color: white; border-radius: 8px;">
+            <div class="fw-semibold mb-2">Kupljene beleške:</div>
+            <ul class="list-group list-group-flush">
+                @foreach (var item in Model.Items)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <span>📄 @item.NoteTitle</span>
+                        <span class="fw-bold">@item.UnitPrice.ToString("N2") RSD</span>
+                    </li>
+                }
+            </ul>
+            <div class="d-flex justify-content-between border-top pt-2 mt-2">
+                <span class="fw-bold">Ukupno plaćeno:</span>
+                <span class="fw-bold text-success">@Model.Total.ToString("N2") RSD</span>
+            </div>
+        </div>
+
+        <div>
+            <a asp-controller="Notes" asp-action="Index" class="btn btn-mb">
+                Povratak na pregled beleški
+            </a>
+        </div>
+    </div>
+</div>
+

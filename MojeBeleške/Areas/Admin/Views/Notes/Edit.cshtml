@@ -1,0 +1,13 @@
+﻿@model Note
+@{
+    ViewData["Title"] = "Izmeni belešku";
+}
+
+<h1 class="h2 mb-3">Izmeni belešku: @Model.Title</h1>
+
+<div class="card shadow-sm p-4" style="max-width: 650px;">
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        <input type="hidden" asp-for="Id" />
+        <partial name="_NoteForm" model="Model" />
+    </form>
+</div>

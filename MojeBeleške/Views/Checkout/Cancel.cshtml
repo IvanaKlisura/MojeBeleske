@@ -1,0 +1,21 @@
+﻿@model MojeBeleške.Models.Order
+@{
+    ViewData["Title"] = "Plaćanje otkazano";
+}
+
+<div class="container py-5" style="max-width: 600px;">
+    <div class="card border-0 shadow-sm p-4 text-center" style="border-radius: 14px; background-color: #fffaf5;">
+        <div class="mb-3" style="font-size: 3rem;">⚠️</div>
+        <h1 class="h3 fw-bold mb-2" style="color: #b54708;">Plaćanje nije završeno</h1>
+        <p class="text-muted mb-4">
+            Porudžbina <strong>#@Model.Id</strong> nije naplaćena. Vaše izabrane beleške su i dalje u korpi.
+        </p>
+
+        <div>
+            <a asp-controller="Cart" asp-action="Index" class="btn btn-mb">
+                🛒 Povratak u korpu
+            </a>
+        </div>
+    </div>
+</div>
+

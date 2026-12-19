@@ -1,0 +1,84 @@
+﻿@model List<MojeBeleške.Models.Note>
+@{
+    ViewData["Title"] = "Ocenjene beleške i recenzije";
+}
+
+<div class="mb-4">
+    <span class="badge px-3 py-2 mb-2" style="background-color: #D97724; color: #fff; font-size: 0.85rem;">
+        ⭐ Studentske recenzije
+    </span>
+    <h1 class="fw-bold" style="color: #5C3A1E;">Ocenjene beleške</h1>
+    <p class="text-muted">Pregled materijala koje su studenti ocenili i komentarisali, poređanih od najbolje ocenjenih.</p>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info p-4 rounded-3 text-center">
+        Trenutno nema ocenjenih beleški. Budi prvi student koji će oceniti materijal na stranici sa detaljima!
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var note in Model)
+        {
+            var avg = note.Ratings.Any() ? note.Ratings.Average(r => r.Value) : 0.0;
+            var count = note.Ratings.Count;
+
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100 p-3" style="border-radius: 16px; background: #FFFDF9; border: 1px solid #EAD2BA !important;">
+                    <div class="row g-3">
+                        <div class="col-sm-4 text-center">
+                            <img src="@note.ImageUrl" alt="@note.Title" class="img-fluid rounded-3" style="max-height: 140px; object-fit: contain; background: #fff; padding: 6px; border: 1px solid #F5E6D3;" />
+                            <div class="mt-2">
+                                <span class="badge" style="background-color: #5C3A1E; color: #fff;">
+                                    @(note.Price == 0 ? "Besplatno" : $"{note.Price:N0} RSD")
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-8 d-flex flex-column justify-content-between">
+                            <div>
+                                <span class="badge bg-light text-dark border mb-1">@note.Subject?.Name</span>
+                                <h5 class="fw-bold mb-1" style="color: #5C3A1E;">@note.Title</h5>
+
+                                <!-- Zvezdice i ocena -->
+                                <div class="d-flex align-items-center gap-2 my-2">
+                                    <span class="text-warning fs-5">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            @(i <= Math.Round(avg) ? "★" : "☆")
+                                        }
+                                    </span>
+                                    <strong class="fs-5" style="color: #D97724;">@avg.ToString("0.0")</strong>
+                                    <small class="text-muted">(@count @(count == 1 ? "ocena" : "ocene/a"))</small>
+                                </div>
+
+                                <!-- Poslednji komentar studenta -->
+                                @{
+                                    var lastReview = note.Ratings.OrderByDescending(r => r.CreatedAtUtc).FirstOrDefault();
+                                }
+                                @if (lastReview != null && !string.IsNullOrWhiteSpace(lastReview.Comment))
+                                {
+                                    <div class="p-2 rounded bg-white border small mb-2 text-muted fst-italic">
+                                        💬 "@lastReview.Comment"
+                                        <div class="text-end text-dark fw-bold mt-1" style="font-size: 0.75rem;">
+                                            — @(lastReview.User?.FullName ?? lastReview.User?.UserName ?? "Student")
+
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="d-flex gap-2 mt-2">
+                                <a asp-controller="Notes" asp-action="Details" asp-route-id="@note.Id" class="btn btn-sm btn-mb w-100">
+                                    Detaljnije i sve ocene →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

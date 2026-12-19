@@ -1,0 +1,43 @@
+﻿@model Note
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<div class="mb-3">
+    <label asp-for="Title" class="form-label fw-bold">Naslov beleške</label>
+    <input asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="SubjectId" class="form-label fw-bold">Predmet</label>
+    <select asp-for="SubjectId" asp-items="ViewBag.Subjects" class="form-select">
+        <option value="">-- Izaberi predmet --</option>
+    </select>
+    <span asp-validation-for="SubjectId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="UserId" class="form-label fw-bold">Autor (korisnik)</label>
+    <select asp-for="UserId" asp-items="ViewBag.Users" class="form-select">
+        <option value="">-- Izaberi autora --</option>
+    </select>
+    <span asp-validation-for="UserId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description" class="form-label fw-bold">Opis materijala</label>
+    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Price" class="form-label fw-bold">Cena (RSD) — 0 za besplatno</label>
+    <input asp-for="Price" class="form-control" type="number" step="0.01" />
+    <span asp-validation-for="Price" class="text-danger"></span>
+</div>
+
+<div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary">Sačuvaj</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Odustani</a>
+</div>
+

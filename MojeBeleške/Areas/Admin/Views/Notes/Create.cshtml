@@ -1,0 +1,13 @@
+﻿@model Note
+@{
+    ViewData["Title"] = "Dodaj novu belešku";
+}
+
+<h1 class="h2 mb-3">Dodaj novu belešku</h1>
+
+<div class="card shadow-sm p-4" style="max-width: 650px;">
+    <form asp-action="Create" method="post">
+        <partial name="_NoteForm" model="Model" />
+    </form>
+</div>
+

@@ -1,0 +1,142 @@
+﻿@{
+    ViewData["Title"] = "Početna — Studentske beleške i materijali";
+}
+
+<!-- 1. Hero sekcija sa slikom -->
+<div class="p-5 mb-5 rounded-4 shadow-sm" style="background: linear-gradient(135deg, #FFF8F0 0%, #FDEBD0 100%); border: 1px solid #EAD2BA;">
+    <div class="container-fluid py-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="badge px-3 py-2 mb-3" style="background-color: #D97724; color: #fff; font-size: 0.9rem; border-radius: 20px;">
+                    🎓 Zvanična platforma za razmenu materijala
+                </span>
+                <h1 class="display-4 fw-bold mb-3" style="color: #5C3A1E; line-height: 1.2;">
+                    Spremi ispite lakše uz proverene beleške kolega
+                </h1>
+                <p class="lead mb-4" style="color: #4A3B32;">
+                    Pronađi materijale za predmete sa svog smera, vežbaj uz praktične zadatke, proveri ocene i recenzije kolega ili podeli svoja znanja sa drugima.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a asp-area="" asp-controller="Notes" asp-action="Index" class="btn btn-mb btn-lg px-4 py-3 fw-bold shadow-sm">
+                        🔍 Pretraži sve beleške
+                    </a>
+                    @if (!User.Identity!.IsAuthenticated)
+                    {
+                        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-mb btn-lg px-4 py-3 fw-bold">
+                            ✍️ Registruj se besplatno
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-area="" asp-controller="Wishlist" asp-action="Index" class="btn btn-outline-mb btn-lg px-4 py-3 fw-bold">
+                            🤍 Moja lista želja
+                        </a>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <img src="~/images/pocetna-studenti.svg" alt="Studenti uče" class="img-fluid rounded-4 shadow-sm" style="max-height: 380px; width: 100%; object-fit: contain; background: #fff; padding: 15px; border: 2px solid #F5E6D3;" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. Kartice prednosti -->
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card h-100 border-0 shadow-sm p-3 text-center" style="border-radius: 16px; background: #fff;">
+            <div class="fs-1 mb-2">📚</div>
+            <h5 class="fw-bold" style="color: #5C3A1E;">15+ Predmeta</h5>
+            <p class="text-muted small mb-0">Pokriveni svi stručni predmeti: Lean, Statistika, Baze, OOIT, Ljudski resursi...</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 border-0 shadow-sm p-3 text-center" style="border-radius: 16px; background: #fff;">
+            <div class="fs-1 mb-2">✍️</div>
+            <h5 class="fw-bold" style="color: #5C3A1E;">Praktični zadaci</h5>
+            <p class="text-muted small mb-0">Brojne beleške sadrže ispitne zadatke sa rešenjima i formulama za vežbu.</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 border-0 shadow-sm p-3 text-center" style="border-radius: 16px; background: #fff;">
+            <div class="fs-1 mb-2">⭐</div>
+            <h5 class="fw-bold" style="color: #5C3A1E;">Ocene i recenzije</h5>
+            <p class="text-muted small mb-0">Kolege ocenjuju kvalitet materijala (1–5) i ostavljaju iskrene komentare.</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 border-0 shadow-sm p-3 text-center" style="border-radius: 16px; background: #fff;">
+            <div class="fs-1 mb-2">🏷️</div>
+            <h5 class="fw-bold" style="color: #5C3A1E;">Studentski popusti</h5>
+            <p class="text-muted small mb-0">Iskoristi promotivne kupone poput <strong>STUDENT10</strong> i ostvari popust u korpi.</p>
+        </div>
+    </div>
+</div>
+
+<!-- 3. Oblasti studiranja -->
+<div class="mb-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold" style="color: #5C3A1E;">Istraži beleške po oblastima</h2>
+        <p class="text-muted">Izaberi oblast koja te zanima i odmah pronađi potrebnu literaturu</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="p-4 rounded-4 h-100 shadow-sm" style="background: #FFFDF9; border: 1px solid #EAD2BA;">
+                <h5 class="fw-bold" style="color: #D97724;">⚙️ Industrijsko inženjerstvo</h5>
+                <p class="text-muted small mb-3">Osnove industrijskog inženjerstva, Lean proizvodnja, Upravljanje procesima rada.</p>
+                <a asp-area="" asp-controller="Notes" asp-action="Index" class="btn btn-sm btn-outline-mb">Pogledaj materijale →</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 rounded-4 h-100 shadow-sm" style="background: #FFFDF9; border: 1px solid #EAD2BA;">
+                <h5 class="fw-bold" style="color: #D97724;">💻 Informacione tehnologije</h5>
+                <p class="text-muted small mb-3">Organizacija datoteka, Objektno orijentisane IT, Upravljanje informacionim sistemima.</p>
+                <a asp-area="" asp-controller="Notes" asp-action="Index" class="btn btn-sm btn-outline-mb">Pogledaj materijale →</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 rounded-4 h-100 shadow-sm" style="background: #FFFDF9; border: 1px solid #EAD2BA;">
+                <h5 class="fw-bold" style="color: #D97724;">📊 Kvantitativne metode & Menadžment</h5>
+                <p class="text-muted small mb-3">Verovatnoća, Statistika, Principi menadžmenta, Ljudski resursi i Inženjerstvo usluga.</p>
+                <a asp-area="" asp-controller="Notes" asp-action="Index" class="btn btn-sm btn-outline-mb">Pogledaj materijale →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 4. Kako funkcioniše -->
+<div class="p-4 p-md-5 mb-5 rounded-4" style="background: #F5E6D3; border: 1px solid #E4CCA8;">
+    <h3 class="fw-bold text-center mb-4" style="color: #5C3A1E;">Kako funkcioniše platforma?</h3>
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="bg-white p-4 rounded-3 shadow-sm h-100">
+                <span class="badge rounded-circle p-3 mb-3 fs-5" style="background-color: #D97724; color: #fff;">1</span>
+                <h5 class="fw-bold" style="color: #5C3A1E;">Pronađi materijal</h5>
+                <p class="text-muted small mb-0">Filtriraj po predmetu, ceni (besplatno ili plaćeno) ili pretraži zadatke za vežbu.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="bg-white p-4 rounded-3 shadow-sm h-100">
+                <span class="badge rounded-circle p-3 mb-3 fs-5" style="background-color: #D97724; color: #fff;">2</span>
+                <h5 class="fw-bold" style="color: #5C3A1E;">Proveri ocene i uzorak</h5>
+                <p class="text-muted small mb-0">Pogledaj prosečnu ocenu, utiske drugih studenata i sačuvaj belešku u listu želja.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="bg-white p-4 rounded-3 shadow-sm h-100">
+                <span class="badge rounded-circle p-3 mb-3 fs-5" style="background-color: #D97724; color: #fff;">3</span>
+                <h5 class="fw-bold" style="color: #5C3A1E;">Preuzmi ili kupi</h5>
+                <p class="text-muted small mb-0">Besplatne beleške preuzmi odmah, a plaćene poruči brzo i bezbedno karticom uz popust.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="text-center p-5 rounded-4 shadow-sm text-white" style="background: linear-gradient(135deg, #5C3A1E 0%, #3D2614 100%);">
+    <h2 class="fw-bold mb-3">Pridruži se zajednici studenata</h2>
+    <p class="lead mb-4" style="color: #F5E6D3;">Imaš dobre skripte sa predavanja? Podeli ih sa kolegama i pomozi drugima da polože ispit.</p>
+    <a asp-area="" asp-controller="Notes" asp-action="Index" class="btn btn-mb btn-lg px-5 py-3 fw-bold">
+        🚀 Kreni sa učenjem
+    </a>
+</div>

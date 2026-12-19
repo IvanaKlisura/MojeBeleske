@@ -1,0 +1,180 @@
+﻿@model List<MojeBeleške.Models.CartItem>
+@{
+    ViewData["Title"] = "Korpa";
+    decimal subtotal = Model.Sum(x => x.Price);
+    string? discountCode = ViewBag.DiscountCode as string;
+    int discountPercent = ViewBag.DiscountPercentage is int p ? p : 0;
+    decimal discountAmount = discountPercent > 0 ? Math.Round(subtotal * discountPercent / 100m, 2) : 0m;
+    decimal total = subtotal - discountAmount;
+}
+
+<div class="container my-5" style="max-width: 900px;">
+    <h1 class="fw-bold mb-4" style="color: #5C3A1E;">🛒 Tvoja korpa</h1>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="card border-0 shadow-sm p-5 text-center" style="background-color: #FFF9F2; border-radius: 16px;">
+            <div style="font-size: 3rem;">🛒</div>
+            <h4 class="mt-3 fw-bold" style="color: #5C3A1E;">Tvoja korpa je prazna</h4>
+            <p class="text-muted">Istraži katalog i pronađi skripte i beleške koje ti trebaju za polaganje ispita.</p>
+            <div class="mt-2">
+                <a asp-controller="Notes" asp-action="Index" class="btn btn-mb px-4">
+                    📚 Pregledaj beleške
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm mb-4" style="border-radius: 16px; overflow: hidden;">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead style="background-color: #FFF2E0;">
+                        <tr>
+                            <th style="color: #5C3A1E;" class="py-3 ps-4">Beleška</th>
+                            <th style="color: #5C3A1E;" class="py-3">Predmet</th>
+                            <th style="color: #5C3A1E;" class="py-3 text-end">Cena</th>
+                            <th style="color: #5C3A1E;" class="py-3 text-center pe-4">Ukloni</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 py-3">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="@item.ImageUrl" alt="@item.Title"
+                                             style="width: 55px; height: 55px; object-fit: cover; border-radius: 8px; border: 1px solid #EAD8C3;" />
+                                        <div>
+                                            <a asp-controller="Notes" asp-action="Details" asp-route-id="@item.NoteId"
+                                               class="fw-bold text-decoration-none" style="color: #5C3A1E;">
+                                                @item.Title
+                                            </a>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge" style="background-color: #EFE2D3; color: #5C3A1E;">
+                                        @item.SubjectName
+                                    </span>
+                                </td>
+                                <td class="text-end fw-bold" style="color: #D97724; font-size: 1.05rem;">
+                                    @item.Price.ToString("N0") RSD
+                                </td>
+                                <td class="text-center pe-4">
+                                    <form asp-action="Remove" method="post" class="d-inline">
+                                        <input type="hidden" name="noteId" value="@item.NoteId" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Ukloni">
+                                            🗑️
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Sekcija: Kupon za popust i Ukupan iznos -->
+        <div class="row g-4 align-items-start">
+            <!-- Kupon -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm p-3" style="background-color: #FFF9F2; border-radius: 12px;">
+                    <h6 class="fw-bold mb-2" style="color: #5C3A1E;">🏷️ Imaš kod za popust?</h6>
+                    <p class="text-muted small mb-2">Isprobaj studentski kod: <strong class="text-dark">STUDENT10</strong> ili <strong class="text-dark">PRVI20</strong></p>
+
+                    @if (TempData["CouponSuccess"] != null)
+                    {
+                        <div class="alert alert-success py-2 small mb-2">@TempData["CouponSuccess"]</div>
+                    }
+                    @if (TempData["CouponError"] != null)
+                    {
+                        <div class="alert alert-danger py-2 small mb-2">@TempData["CouponError"]</div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(discountCode))
+                    {
+                        <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                            <div>
+                                <span class="badge bg-success me-2">Aktivno</span>
+                                <strong style="color: #5C3A1E;">@discountCode</strong> (-@discountPercent%)
+                            </div>
+                            <form asp-action="RemoveCoupon" method="post">
+                                <button type="submit" class="btn btn-sm btn-link text-danger text-decoration-none">
+                                    Ukloni
+                                </button>
+                            </form>
+                        </div>
+                    }
+                    else
+                    {
+                        <form asp-action="ApplyCoupon" method="post" class="d-flex gap-2">
+                            <input type="text" name="code" class="form-control form-control-sm" placeholder="Unesi kod..." style="text-transform: uppercase;" required />
+                            <button type="submit" class="btn btn-sm btn-outline-mb text-nowrap">
+                                Primeni kod
+                            </button>
+                        </form>
+                    }
+                </div>
+            </div>
+
+            <!-- Ukupno i dugmad -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm p-4" style="background: #fff; border-radius: 16px;">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Međuzbir:</span>
+                        <span class="fw-bold">@subtotal.ToString("N0") RSD</span>
+                    </div>
+
+                    @if (discountPercent > 0)
+                    {
+                        <div class="d-flex justify-content-between mb-2 text-success">
+                            <span>Popust (@discountCode -@discountPercent%):</span>
+                            <span>-@discountAmount.ToString("N0") RSD</span>
+                        </div>
+                    }
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <span class="h5 mb-0 fw-bold" style="color: #5C3A1E;">Ukupno za uplatu:</span>
+                        <span class="h3 mb-0 fw-bold" style="color: #D97724;">@total.ToString("N0") RSD</span>
+                    </div>
+
+                    <div class="d-flex flex-column gap-2">
+                        <a asp-controller="Checkout" asp-action="Index" class="btn btn-mb py-2 fw-bold text-center">
+                            💳 Nastavi na plaćanje
+                        </a>
+                        <div class="d-flex justify-content-between mt-2">
+                            <a asp-controller="Notes" asp-action="Index" class="btn btn-sm btn-outline-secondary">
+                                ← Još beleški
+                            </a>
+                            <form asp-action="Clear" method="post">
+                                <button type="submit" class="btn btn-sm btn-link text-danger text-decoration-none">
+                                    Isprazni korpu
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

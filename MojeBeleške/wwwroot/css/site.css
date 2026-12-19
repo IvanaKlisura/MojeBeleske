@@ -1,0 +1,182 @@
+:root {
+    --mb-tamna: #3e2415;
+    --mb-braon: #7a4a26;
+    --mb-narandzasta: #e2792b;
+    --mb-zuta: #f3c14b;
+    --mb-krem: #fdf6e9;
+    --mb-papir: #fffaf1;
+}
+
+html {
+    font-size: 15px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    background: var(--mb-krem);
+    color: var(--mb-tamna);
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+    body > .container {
+        flex: 1;
+    }
+
+h1, h2, h3, .navbar-brand {
+    font-family: 'Merriweather', serif;
+}
+
+a {
+    color: var(--mb-braon);
+}
+
+/* Meni gore */
+.mb-navbar {
+    background: linear-gradient(90deg, var(--mb-tamna), var(--mb-braon));
+    border-bottom: 4px solid var(--mb-zuta);
+}
+
+    .mb-navbar .navbar-brand {
+        color: var(--mb-zuta) !important;
+        font-weight: 700;
+    }
+
+    .mb-navbar .nav-link {
+        color: #fbe9cf !important;
+        font-weight: 600;
+    }
+
+        .mb-navbar .nav-link:hover {
+            color: var(--mb-zuta) !important;
+        }
+
+/* Dno stranice */
+.mb-footer {
+    background: var(--mb-tamna);
+    color: #e9d3b4;
+    padding: 1rem 0;
+    text-align: center;
+    font-size: .9rem;
+}
+
+/* Dugmad */
+.btn-mb, .btn-primary {
+    background: var(--mb-narandzasta);
+    border-color: var(--mb-narandzasta);
+    color: #fff;
+    font-weight: 700;
+}
+
+    .btn-mb:hover, .btn-primary:hover {
+        background: #c4621a;
+        border-color: #c4621a;
+        color: #fff;
+    }
+
+.btn-outline-mb {
+    border: 2px solid var(--mb-braon);
+    color: var(--mb-braon);
+    font-weight: 700;
+}
+
+    .btn-outline-mb:hover {
+        background: var(--mb-braon);
+        color: #fff;
+    }
+
+.btn-tamno {
+    background: var(--mb-tamna);
+    color: var(--mb-zuta);
+    font-weight: 700;
+}
+
+    .btn-tamno:hover {
+        background: var(--mb-braon);
+        color: #fff;
+    }
+
+/* Poèetna */
+.mb-hero {
+    background: linear-gradient(135deg, var(--mb-zuta), var(--mb-narandzasta));
+    border-radius: 1.25rem;
+    padding: 3rem 2rem;
+    box-shadow: 0 10px 30px rgba(122, 74, 38, .25);
+}
+
+/* Kartice beleški */
+.note-card {
+    background: var(--mb-papir);
+    border: 1px solid #ecd9b8;
+    border-left: 6px solid var(--mb-narandzasta);
+    border-radius: 1rem;
+    transition: transform .15s, box-shadow .15s;
+}
+
+    .note-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(122, 74, 38, .18);
+    }
+
+.badge-predmet {
+    background: #f7e3c2;
+    color: var(--mb-braon);
+    border: 1px solid #e9cc9c;
+}
+
+.badge-besplatno {
+    background: #3f8f4a;
+    color: #fff;
+}
+
+.badge-cena {
+    background: var(--mb-narandzasta);
+    color: #fff;
+}
+
+.cena {
+    color: var(--mb-narandzasta);
+}
+
+.zvezdice {
+    color: #e0a800;
+    letter-spacing: 2px;
+}
+
+.form-control:focus {
+    border-color: var(--mb-narandzasta);
+    box-shadow: 0 0 0 .2rem rgba(226, 121, 43, .25);
+}
+
+/* Slièice beleški i kartice */
+.note-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .note-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 16px rgba(74, 46, 24, 0.12) !important;
+    }
+
+.badge-cena {
+    background-color: #6C4423 !important;
+    color: #FFF !important;
+}
+
+/* Paginacija - boje */
+.pagination .page-link {
+    color: #5C3A1E;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #D97724 !important;
+    border-color: #D97724 !important;
+    color: #FFF !important;
+}

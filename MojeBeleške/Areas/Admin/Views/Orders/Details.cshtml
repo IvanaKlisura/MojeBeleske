@@ -1,0 +1,66 @@
+﻿@model Order
+@{
+    ViewData["Title"] = $"Porudžbina #{Model.Id}";
+}
+
+<h1 class="h2">Porudžbina #@Model.Id</h1>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<dl class="row mt-3">
+    <dt class="col-sm-3">Korisnik ID</dt>
+    <dd class="col-sm-9">@Model.UserId</dd>
+    <dt class="col-sm-3">Kupac</dt>
+    <dd class="col-sm-9">@Model.FullName</dd>
+    <dt class="col-sm-3">Uplata (Stripe)</dt>
+    <dd class="col-sm-9">@Model.Status</dd>
+    <dt class="col-sm-3">Isporuka</dt>
+    <dd class="col-sm-9">@Model.FulfillmentStatus</dd>
+    <dt class="col-sm-3">Ukupno</dt>
+    <dd class="col-sm-9">@Model.Total.ToString("N2") RSD</dd>
+</dl>
+
+<h2 class="h5 mt-4">Stavke</h2>
+<ul class="list-group mb-4">
+    @if (Model.Items != null)
+    {
+        @foreach (var item in Model.Items)
+        {
+            <li class="list-group-item d-flex justify-content-between">
+                <span>@item.NoteTitle</span>
+                <span>@item.UnitPrice.ToString("N2") RSD</span>
+            </li>
+        }
+    }
+</ul>
+
+@if (Model.Status == "Paid")
+{
+    <form asp-action="UpdateFulfillment" method="post" class="d-flex flex-wrap gap-2 align-items-end mb-3">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div>
+            <label for="fulfillmentStatus" class="form-label">Novi status isporuke</label>
+            <select id="fulfillmentStatus" name="fulfillmentStatus" class="form-select">
+                <option value="New">New</option>
+                <option value="Preparing">Preparing</option>
+                <option value="Ready">Ready</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Sačuvaj status</button>
+    </form>
+}
+else
+{
+    <p class="text-muted">Status isporuke može da se menja tek kada Stripe potvrdi uplatu.</p>
+}
+
+<a asp-action="Index" class="btn btn-outline-secondary">Nazad na porudžbine</a>

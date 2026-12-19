@@ -1,0 +1,39 @@
+﻿@model MojeBeleške.Models.CheckoutViewModel
+@{
+    ViewData["Title"] = "Plaćanje porudžbine";
+}
+
+<div class="container py-4" style="max-width: 600px;">
+    <div class="mb-4">
+        <h1 class="h2 fw-bold" style="color: #4a2810;">Podaci za kupovinu</h1>
+        <p class="text-muted">Nakon potvrde bićete preusmereni na bezbednu Stripe stranicu za plaćanje karticom.</p>
+    </div>
+
+    <form asp-action="Index" method="post" class="card border-0 shadow-sm p-4" style="border-radius: 12px; background-color: #fffaf5;">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label fw-semibold">Ime i prezime kupca</label>
+            <input asp-for="FullName" class="form-control" placeholder="npr. Ana Jovanović" autocomplete="name" />
+            <span asp-validation-for="FullName" class="text-danger small"></span>
+        </div>
+
+        <div class="alert alert-warning small mb-4" role="alert">
+            ℹ️ Plaćanje se obavlja u testnom režimu putem <strong>Stripe Checkout</strong> platforme.
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-mb">
+                💳 Nastavi na plaćanje karticom
+            </button>
+            <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-mb">
+                Nazad u korpu
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

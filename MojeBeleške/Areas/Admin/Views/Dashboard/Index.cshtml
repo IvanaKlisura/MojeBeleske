@@ -1,0 +1,61 @@
+﻿@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Administratorski dashboard";
+}
+
+<div class="mb-4">
+    <h1 class="h2">Administratorski dashboard</h1>
+    <p class="text-muted">Pregled platforme MojeBeleške i brzi pristup upravljanju.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100 shadow-sm border-0" style="border-left: 4px solid #8B4513 !important;">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-bold">Ukupno beleški</div>
+                <div class="display-6 fw-bold" style="color: #8B4513;">@Model.NotesCount</div>
+                <div class="small text-muted mt-1">Besplatne: @Model.FreeNotesCount | Plaćene: @Model.PaidNotesCount</div>
+                <a asp-area="Admin" asp-controller="Notes" asp-action="Index" class="btn btn-sm mt-3" style="background-color: #8B4513; color: white;">Upravljaj beleškama</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100 shadow-sm border-0" style="border-left: 4px solid #28a745 !important;">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-bold">Plaćene porudžbine</div>
+                <div class="display-6 fw-bold text-success">@Model.PaidOrderCount</div>
+                <div class="small text-muted mt-1">Uspešno realizovano</div>
+                <a asp-area="Admin" asp-controller="Orders" asp-action="Index" class="btn btn-sm btn-outline-success mt-3">Upravljaj isporukama</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100 shadow-sm border-0" style="border-left: 4px solid #ffc107 !important;">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-bold">Čekaju uplatu</div>
+                <div class="display-6 fw-bold text-warning">@Model.PendingPaymentCount</div>
+                <div class="small text-muted mt-1">Stripe proces u toku</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100 shadow-sm border-0" style="border-left: 4px solid #17a2b8 !important;">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-bold">Korisnici</div>
+                <div class="display-6 fw-bold text-info">@Model.UserCount</div>
+                <div class="small text-muted mt-1">Registrovani nalozi</div>
+                <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="btn btn-sm btn-outline-info mt-3">Korisnici i uloge</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2">
+    <a class="btn" style="background-color: #D2691E; color: white;" asp-area="Admin" asp-controller="Notes" asp-action="Create">➕ Dodaj novu belešku</a>
+    <a class="btn btn-outline-secondary" asp-area="Admin" asp-controller="Users" asp-action="Index">👥 Korisnici i Admin uloge</a>
+    <a class="btn btn-outline-secondary" asp-area="Admin" asp-controller="Orders" asp-action="Index">📦 Sve porudžbine (@Model.OrderCount)</a>
+</div>
+

@@ -1,0 +1,80 @@
+﻿@model IEnumerable<AdminUserRowViewModel>
+@{
+    ViewData["Title"] = "Korisnici";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h2 mb-0">Korisnici i administratorske uloge</h1>
+    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="btn btn-outline-secondary">← Nazad na Dashboard</a>
+</div>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Ime i prezime</th>
+                <th>Email</th>
+                <th>Email potvrđen</th>
+                <th>Uloga</th>
+                <th class="text-end">Akcija</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td class="fw-bold">@user.FullName</td>
+                    <td>@user.Email</td>
+                    <td>
+                        @if (user.EmailConfirmed)
+                        {
+                            <span class="badge bg-success">Da</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Ne</span>
+                        }
+                    </td>
+                    <td>
+                        @if (user.IsAdmin)
+                        {
+                            <span class="badge bg-danger">Admin</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-light text-dark border">Korisnik</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        <form asp-action="SetAdmin" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@user.Id" />
+                            <input type="hidden" name="makeAdmin" value="@(!user.IsAdmin)" />
+                            @if (user.IsAdmin)
+                            {
+                                <button class="btn btn-sm btn-outline-danger" type="submit" onclick="return confirm('Da li ste sigurni da želite da uklonite Admin ulogu ovom korisniku?');">
+                                    Ukloni Admin
+                                </button>
+                            }
+                            else
+                            {
+                                <button class="btn btn-sm btn-outline-primary" type="submit">
+                                    Dodeli Admin
+                                </button>
+                            }
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
